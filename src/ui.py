@@ -283,7 +283,7 @@ class App(QMainWindow):
     def updateBingoUI(self):
         for i in reversed(range(self.bingo_layout.count())):
             item = self.bingo_layout.itemAt(i)
-            if item:
+            if item is not None:
                 item.widget().setParent(None)
         self.bingo_squares = []
         for i in range(self.bingo.size):
@@ -386,7 +386,8 @@ class App(QMainWindow):
         pokemon_str = pokemon_str.replace("%", "")
         pokemon_str = pokemon_str.replace(".", "")
         self.url = "https://img.pokemondb.net/sprites/home/normal/" + pokemon_str + ".png"
-        response = request.urlopen(self.url)
+        req = request.Request(self.url, headers={"User-Agent": "Mozilla/5.0"})
+        response = request.urlopen(req)
         img = Image.open(BytesIO(response.read()))
         img = img.crop(img.getbbox())   # crop empty borders
         return QIcon(img.toqpixmap())

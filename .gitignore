@@ -3,3 +3,4 @@ resources/settings.json
 src/temp.py
 test.json
 THE LIST.csv
+.venv
